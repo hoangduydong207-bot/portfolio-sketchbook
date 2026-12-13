@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoàng Duy Đông | Sketchbook Portfolio</title>
+<meta name="claude:search" content="Portfolio học thuật của một sinh viên Ngôn ngữ Anh, theo phong cách sổ tay vẽ tay neo-brutalism với màu tươi, viền đen đậm và bóng đổ cứng. Có sticker kéo thả được, vệt bút màu chạy theo con trỏ, pháo giấy khi bấm, dải chào hỏi nhiều thứ tiếng, giấy nhớ dán tường và các ô truyện tranh cho từng dự án. Có thể xem như CV, hồ sơ cá nhân hoặc sổ phác thảo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Mali:wght@400;500;600;700&family=Sriracha&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Sketchbook: giấy ô li, viền mực đen, màu sticker tươi: vàng, hồng, bạc hà, xanh trời, cam, tím -->
+<style>
+:root{color-scheme:light;--ink:#141414;--paper:#fffdf6;--y:#ffd93d;--pink:#ff8fc7;--mint:#6ee7b7;--sky:#7cc8ff;--orange:#ffa94d;--lilac:#c4a7ff;--mute:#4b4b4b;--head:'Paytone One',system-ui,sans-serif;--body:'Mali',system-ui,sans-serif;--hand:'Sriracha',cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:500 17px/1.65 var(--body);overflow-x:clip;background:var(--paper) linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px) 0 0/28px 28px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.box{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 24px;font:400 17px var(--head);text-decoration:none;cursor:pointer;color:var(--ink);background:var(--y);border:3px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px) rotate(-2deg);box-shadow:8px 8px 0 var(--ink);animation:boing .55s}
+.btn:active{transform:translate(4px,4px) scale(.96);box-shadow:1px 1px 0 var(--ink)}
+.btn.b2{background:var(--pink)}.btn.b3{background:var(--sky)}.btn.b4{background:#fff}
+@keyframes boing{0%{scale:1}30%{scale:1.12 .88}50%{scale:.92 1.08}70%{scale:1.04 .96}100%{scale:1}}
+.note{font:400 clamp(20px,2.2vw,24px) var(--hand);color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.ttl{font-size:clamp(36px,5.4vw,60px);position:relative;display:inline-block;margin-top:4px;z-index:0}
+.ttl::before{content:'';position:absolute;left:-8px;right:-8px;bottom:6px;height:.42em;background:var(--hl,var(--y));z-index:-1;border-radius:6px;transform:scaleX(0) skewX(-8deg);transform-origin:left;transition:transform .8s .25s cubic-bezier(.6,0,.2,1)}
+.in .ttl::before,.ttl.in::before{transform:scaleX(1) skewX(-8deg)}
+.ttl svg{position:absolute;right:-46px;top:-14px;width:40px;animation:spin 8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+section{position:relative;padding:clamp(70px,9vw,110px) 0}
+.rv{opacity:0;transform:translateY(40px) scale(.9) rotate(var(--r,-3deg));transition:opacity .6s ease,transform .8s cubic-bezier(.34,1.6,.6,1);transition-delay:calc(var(--i,0)*90ms)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px dashed var(--pink);outline-offset:4px}
+.pic{position:relative;overflow:hidden;background:var(--sky)}.pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.pic.ok img{opacity:1}.pic.ok .ph{display:none}
+.ph{position:absolute;inset:0;display:grid;place-items:end start;padding:12px;font:400 16px var(--hand);background:radial-gradient(circle,rgba(20,20,20,.18) 2px,transparent 2.5px) 0 0/14px 14px,linear-gradient(135deg,var(--a,#7cc8ff),var(--b,#c4a7ff))}
+.ph span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 10px}
+</style>
+</head>
+<body>
+
+<!-- ============ MÀN CHỜ: ĐANG VẼ ============ -->
+<style>
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--y);animation:lout .6s 1.5s forwards;pointer-events:none}
+.loader svg{width:180px;overflow:visible}.loader path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:scrib 1.2s ease-in-out forwards}
+.loader p{margin:0;font:400 26px var(--hand)}
+@keyframes scrib{to{stroke-dashoffset:0}}@keyframes lout{to{opacity:0;visibility:hidden;transform:scale(1.1)}}
+</style>
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 180 70"><path pathLength="1" d="M8 50 C 20 10, 40 10, 44 40 S 70 70, 80 30 S 110 0, 120 40 S 150 66, 172 20"/></svg><p>Đang vẽ sổ tay…</p></div>
+
+<!-- ============ HIỆU ỨNG CHUNG ============ -->
+<style>
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.cf{position:fixed;z-index:91;pointer-events:none;width:var(--z);height:var(--z);background:var(--c);border:2px solid var(--ink);border-radius:var(--br);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);animation:cf .9s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{60%{opacity:1}to{transform:translate(var(--dx),calc(var(--dy) + 60px)) rotate(var(--rot));opacity:0}}
+.pbar{position:fixed;z-index:95;top:0;left:0;height:8px;width:0;background:repeating-linear-gradient(90deg,var(--pink) 0 20px,var(--y) 20px 40px,var(--mint) 40px 60px,var(--sky) 60px 80px);border-bottom:3px solid var(--ink)}
+.pbar svg{position:absolute;right:-26px;top:-15px;width:14px;rotate:90deg}
+</style>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="pbar" id="pbar"><svg viewBox="0 0 40 120" aria-hidden="true"><path d="M8 10 H32 V92 L20 116 L8 92 Z" fill="#ffa94d" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><path d="M8 92 H32 M14 104 H26" stroke="#141414" stroke-width="4"/><rect x="8" y="4" width="24" height="12" rx="3" fill="#ff8fc7" stroke="#141414" stroke-width="4"/></svg></div>
+
+<!-- ============ BÌA ============ -->
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:24px}
+.logo{display:flex;align-items:center;gap:12px;font:400 15px var(--head)}
+.logo .pic{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);flex:none}.logo .ph{place-items:center;padding:0;font:400 12px var(--head);background:var(--y)}.logo .ph span{border:0;background:none;padding:0}
+.tag{font:400 15px var(--head);padding:6px 16px;background:var(--mint);border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);rotate:2deg}
+#cover{padding:0 0 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,90px);align-items:center;padding:clamp(40px,7vh,80px) 0 30px}
+.hi{display:flex;align-items:center;gap:10px;font:400 clamp(22px,2.6vw,28px) var(--hand)}
+.hi svg{width:60px}
+.name{font-size:clamp(54px,8.6vw,112px);line-height:.98;margin:8px 0 18px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink),8px 8px 0 var(--pink)}
+.name .wd{display:inline-block;white-space:nowrap}
+.name .l{display:inline-block;animation:drop .8s cubic-bezier(.34,1.8,.6,1) both;animation-delay:calc(1.5s + var(--i)*60ms)}
+.name .w3 .l{color:var(--y)}
+.name.ready .l{animation:none}.name.ready .l:hover{animation:boing .5s;color:var(--mint)}
+@keyframes drop{from{transform:translateY(-120px) rotate(-30deg);opacity:0}}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pill{font:600 15px var(--body);padding:6px 14px;border:3px solid var(--ink);border-radius:999px;background:var(--c);box-shadow:3px 3px 0 var(--ink);transition:transform .25s cubic-bezier(.34,1.8,.6,1)}.pill:hover{transform:rotate(-4deg) scale(1.06)}
+.sticky{position:relative;background:#fff59d;padding:18px 20px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);rotate:-1deg;margin:0 0 22px;max-width:60ch}
+.sticky::before{content:'';position:absolute;top:-14px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,143,199,.75);border:2px solid var(--ink);rotate:3deg}
+.sticky p{margin:0}
+.hob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0 0 26px;list-style:none;max-width:600px}
+.hob li{display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.34,1.8,.6,1),background .3s}
+.hob li:hover{transform:translateY(-4px) rotate(-2deg);background:var(--c)}
+.hob i{width:38px;height:38px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--c);font-size:16px}
+.hob li:hover i{animation:wig .5s}
+@keyframes wig{25%{rotate:-14deg}75%{rotate:14deg}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.me{position:relative;justify-self:center;width:min(100%,400px);margin:0}
+.die{padding:12px;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);rotate:3deg;transition:rotate .5s cubic-bezier(.34,1.8,.6,1)}
+.me:hover .die{rotate:-2deg}
+.die .pic{aspect-ratio:4/5;border-radius:16px;border:3px solid var(--ink)}
+.washi{position:absolute;z-index:3;width:110px;height:30px;background:repeating-linear-gradient(45deg,var(--mint) 0 10px,#b9f5dd 10px 20px);border:2px solid var(--ink);opacity:.95}
+.me .w1{top:-14px;left:-20px;rotate:-24deg}.me .w2{bottom:6px;right:-26px;rotate:-30deg;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ffc6e3 10px 20px)}
+.this{position:absolute;left:-26%;bottom:16%;z-index:4;font:400 22px var(--hand);rotate:-8deg;text-align:center;pointer-events:none}
+.this svg{display:block;width:90px;margin:4px 0 0 40px}
+.scribble{position:absolute;inset:-20px;z-index:-1;pointer-events:none}
+.scribble path{fill:none;stroke:var(--y);stroke-width:10;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:scrib 1.6s 2s ease forwards}
+.stks{position:absolute;inset:0;z-index:5;pointer-events:none}
+.stk{position:absolute;left:var(--x);top:var(--y);width:var(--s);touch-action:none;pointer-events:auto;cursor:grab;rotate:var(--rot);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(4px 5px 0 rgba(20,20,20,.28));animation:pop .7s cubic-bezier(.34,1.8,.6,1) both;animation-delay:calc(2.2s + var(--k)*.1s)}
+.stk .p{transition:transform .25s ease-out}.stk svg{display:block;width:100%;height:auto}
+.stk:hover svg{animation:wig .6s}.stk.grab{cursor:grabbing;z-index:9;scale:1.15}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.psst{font:400 18px var(--hand);color:var(--mute);margin:16px 0 0;display:flex;align-items:center;gap:8px}
+@media(max-width:1100px){.this{display:none}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.me{width:min(72%,320px);margin-top:20px}.hob{grid-template-columns:1fr}}
+</style>
+<header id="cover">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><div class="pic"><span class="ph"><span>ULIS</span></span><img data-src="ulis-logo.jpg" alt="Logo Trường Đại học Ngoại ngữ"></div>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</div>
+      <span class="tag">✏ Digital Portfolio · 2026</span>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="hi">Xin chào, mình là<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 8 C 20 2 34 26 52 18 M44 10 L54 18 L44 26" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <h1 class="name" id="name"><span class="w1">Hoàng</span> <span class="w2">Duy</span> <span class="w3">Đông</span></h1>
+        <div class="pills"><span class="pill" style="--c:var(--sky)">Sinh viên Ngành Ngôn ngữ Anh</span><span class="pill" style="--c:var(--lilac)">Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</span></div>
+        <div class="sticky"><p>Nơi giao thoa giữa ngôn ngữ, văn hóa và công nghệ số. Portfolio tổng hợp hành trình học tập học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo, nơi tôi rèn luyện cách dùng công cụ số để học và sử dụng tiếng Anh hiệu quả hơn.</p></div>
+        <ul class="hob" aria-label="Sở thích">
+          <li class="box" style="--c:#ffe9a8"><i class="fa-solid fa-earth-europe" style="--c:var(--y)"></i>Ngôn ngữ &amp; Văn hóa Anh – Mỹ</li>
+          <li class="box" style="--c:#d6eeff"><i class="fa-solid fa-book-open" style="--c:var(--sky)"></i>Đọc sách &amp; Xem phim tiếng Anh</li>
+          <li class="box" style="--c:#ffd6ea"><i class="fa-solid fa-volleyball" style="--c:var(--pink)"></i>Âm nhạc, Bóng chuyền &amp; Chơi game</li>
+          <li class="box" style="--c:#d2f8e8"><i class="fa-solid fa-language" style="--c:var(--mint)"></i>Dịch thuật &amp; Giao tiếp tiếng Anh</li>
+        </ul>
+        <div class="ctas"><a class="btn" href="#projects"><i class="fa-solid fa-rocket"></i>Khám phá Dự án</a><a class="btn b2" href="#contact"><i class="fa-regular fa-envelope"></i>Thông tin Liên hệ</a></div>
+      </div>
+      <figure class="me">
+        <svg class="scribble" viewBox="0 0 440 520" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 40 C 200 -10 420 20 420 200 C 420 420 300 510 180 500 C 40 490 10 360 20 220 C 26 120 60 60 140 30"/></svg>
+        <span class="washi w1"></span><span class="washi w2"></span>
+        <div class="die"><div class="pic" style="--a:#ffd93d;--b:#ff8fc7"><span class="ph"><span>ảnh của mình</span></span><img data-src="avatar.png" alt="Ảnh chân dung Hoàng Duy Đông"></div></div>
+        <span class="this">đây là mình nè!<svg viewBox="0 0 90 50"><path d="M4 6 C 30 4 60 14 76 40 M64 38 L78 42 L80 28" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="stks" id="stks"></div>
+      </figure>
+    </div>
+    <p class="psst"><i class="fa-solid fa-hand-pointer"></i> Psst… thử kéo thả mấy cái sticker quanh ảnh xem!</p>
+  </div>
+</header>
+
+<!-- ============ DẢI CHÀO HỎI NHIỀU THỨ TIẾNG ============ -->
+<style>
+.mq{overflow:hidden;border-block:3px solid var(--ink);background:var(--ink);padding:12px 0;display:grid;gap:10px;rotate:-1.5deg;margin:20px -10px}
+.row{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}.row.rev{animation-direction:reverse;animation-duration:44s}
+.mq:hover .row{animation-play-state:paused}
+.row span{flex:none;font:400 clamp(18px,2vw,24px) var(--head);padding:6px 20px;border:3px solid var(--ink);border-radius:14px;background:var(--c);box-shadow:3px 3px 0 #fff;transition:transform .25s}.row span:hover{transform:rotate(-6deg) scale(1.1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-label="Lời chào bằng nhiều thứ tiếng"><div class="row" id="mq1"></div><div class="row rev" id="mq2"></div></div>
+
+<main>
+<!-- ============ HUY HIỆU CON SỐ ============ -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
+.stat{padding:20px 14px;text-align:center;background:var(--c);--r:var(--rr)}
+.stat b{display:block;font:400 clamp(40px,5vw,60px)/1 var(--head)}.stat span{font:600 15px var(--body)}
+.stat:hover{animation:boing .55s}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="stats" style="padding-top:50px;padding-bottom:10px">
+  <div class="wrap stats">
+    <div class="stat box rv" style="--c:var(--y);--rr:-4deg"><b data-n="6">0</b><span>bài thực hành đã nộp</span></div>
+    <div class="stat box rv" style="--c:var(--sky);--rr:3deg;--i:1"><b data-n="29">0</b><span>ảnh minh chứng ở bài 1</span></div>
+    <div class="stat box rv" style="--c:var(--pink);--rr:-3deg;--i:2"><b data-n="10">0</b><span>nguồn học thuật ở bài 2</span></div>
+    <div class="stat box rv" style="--c:var(--mint);--rr:4deg;--i:3"><b data-n="9">0</b><span>prompt thử nghiệm ở bài 3</span></div>
+  </div>
+</section>
+
+<!-- ============ GIỚI THIỆU: SỔ TAY & GIẤY NHỚ ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:40px;align-items:start}
+.book{position:relative;padding:clamp(26px,4vw,44px) clamp(22px,4vw,44px) clamp(26px,4vw,40px) clamp(54px,7vw,76px);background:#fff repeating-linear-gradient(transparent 0 33px,rgba(124,200,255,.45) 33px 35px);border:3px solid var(--ink);border-radius:8px 22px 22px 8px;box-shadow:8px 8px 0 var(--ink)}
+.book::before{content:'';position:absolute;left:clamp(40px,5.5vw,58px);top:0;bottom:0;width:2px;background:var(--pink)}
+.book::after{content:'';position:absolute;left:12px;top:24px;bottom:24px;width:22px;background:radial-gradient(circle at 11px 11px,var(--paper) 7px,var(--ink) 8px,var(--ink) 9.5px,transparent 10px) 0 0/22px 44px}
+.book p{margin:0 0 16px;max-width:66ch}.book h3{font-size:26px;margin:22px 0 8px;display:inline-block;background:linear-gradient(transparent 55%,var(--mint) 55%)}
+.sig{font:400 34px var(--hand);text-align:right;margin-top:4px;color:#3a5bd9}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.pn{min-height:72px;padding:12px;border:3px solid var(--ink);background:var(--c);font:400 16px var(--head);text-align:left;cursor:pointer;box-shadow:4px 4px 0 var(--ink);rotate:var(--rr);transition:rotate .35s cubic-bezier(.34,1.8,.6,1),transform .35s cubic-bezier(.34,1.8,.6,1);clip-path:polygon(0 0,100% 0,100% 82%,86% 100%,0 100%);color:var(--ink)}
+.pn i{display:block;font-size:20px;margin-bottom:6px}
+.pn:hover{rotate:0deg;transform:translateY(-4px)}.pn[aria-selected=true]{rotate:0deg;transform:scale(1.07);outline:3px dashed var(--ink);outline-offset:4px}
+.card{padding:24px;min-height:230px;animation:cardin .6s cubic-bezier(.34,1.8,.6,1)}
+@keyframes cardin{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+.card h3{font-size:26px;margin-bottom:12px}.card ul{margin:0;padding:0;list-style:none}.card li{position:relative;padding-left:30px;margin-bottom:10px}
+.card li::before{content:'';position:absolute;left:0;top:6px;width:16px;height:16px;border:3px solid var(--ink);border-radius:5px;background:var(--y);rotate:12deg}.card p{margin:0}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div class="rv"><span class="note">~ trang đầu của cuốn sổ ~</span><br><h2 class="ttl">Giới thiệu bản thân<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2></div>
+    <div class="about">
+      <article class="book rv" style="--r:-2deg">
+        <p>Xin chào! Mình là <b>Hoàng Duy Đông</b>, sinh viên Ngành Ngôn ngữ Anh tại Trường Đại học Ngoại ngữ – ĐHQG Hà Nội. Portfolio này tổng hợp 6 bài thực hành thuộc các mảng Kỹ năng số, Khai thác thông tin học thuật và Ứng dụng AI trong học ngoại ngữ. Mỗi bài được trình bày theo tư duy <b>Đề bài – Giải pháp – Kết quả</b> để thể hiện năng lực triển khai thực tế.</p>
+        <h3>Đôi nét về bản thân</h3>
+        <p>Mình yêu thích tiếng Anh vì đó là cánh cửa mở ra những nền văn hóa, câu chuyện và cơ hội mới. Mình quan tâm đến biên – phiên dịch, ngôn ngữ học ứng dụng và cách công nghệ, đặc biệt là AI, giúp người học ngoại ngữ tiến bộ nhanh hơn mà vẫn giữ được tư duy độc lập.</p>
+        <div class="sig">~ Duy Đông ~</div>
+      </article>
+      <div class="rv" style="--r:3deg;--i:1">
+        <div class="notes" role="tablist" id="tabs">
+          <button class="pn" role="tab" aria-selected="true" data-t="0" style="--c:var(--y);--rr:-3deg"><i class="fa-solid fa-star"></i>Tổng quan</button>
+          <button class="pn" role="tab" aria-selected="false" data-t="1" style="--c:var(--pink);--rr:2deg"><i class="fa-solid fa-envelope"></i>Liên hệ</button>
+          <button class="pn" role="tab" aria-selected="false" data-t="2" style="--c:var(--sky);--rr:3deg"><i class="fa-solid fa-graduation-cap"></i>Học vấn</button>
+          <button class="pn" role="tab" aria-selected="false" data-t="3" style="--c:var(--mint);--rr:-2deg"><i class="fa-solid fa-bullseye"></i>Mục tiêu học phần</button>
+        </div>
+        <div class="card box" data-p="0"><h3>Tổng quan</h3><ul><li>Sinh viên Ngành Ngôn ngữ Anh – ULIS, ĐHQG Hà Nội</li><li>6 bài thực hành học phần VNU1001, đã nộp đầy đủ</li><li>Quan tâm: biên – phiên dịch, ngôn ngữ học ứng dụng, AI trong học ngoại ngữ</li></ul></div>
+        <div class="card box" data-p="1" hidden><h3>Thông tin liên hệ</h3><ul><li>Email: weidong10219@gmail.com</li><li>MSSV: 26040508</li><li>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội – Ngành Ngôn ngữ Anh</li></ul></div>
+        <div class="card box" data-p="2" hidden><h3>Học vấn</h3><p>Sinh viên Ngành Ngôn ngữ Anh, Trường Đại học Ngoại ngữ – ĐHQG Hà Nội. Tập trung vào bốn kỹ năng ngôn ngữ, ngữ âm – ngữ pháp, văn hóa Anh – Mỹ và kỹ năng biên – phiên dịch.</p></div>
+        <div class="card box" data-p="3" hidden><h3>Mục tiêu học phần</h3><ul><li>Làm chủ các kỹ năng số nền tảng phục vụ học tập và nghiên cứu.</li><li>Biết tìm kiếm, đánh giá và trích dẫn nguồn tài liệu tiếng Anh đáng tin cậy.</li><li>Ứng dụng AI tạo sinh một cách sáng tạo, có trách nhiệm và đúng liêm chính học thuật.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 15 L27 23 L31 36 L20 28 L9 36 L13 23 L2 15 L15 15 Z" fill="#ffd93d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="d-burst" viewBox="0 0 100 100"><path d="M50 2 L58 22 L78 10 L74 33 L97 32 L82 50 L97 68 L74 67 L78 90 L58 78 L50 98 L42 78 L22 90 L26 67 L3 68 L18 50 L3 32 L26 33 L22 10 L42 22 Z" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ KỸ NĂNG: TÚI ĐỒ ============ -->
+<style>
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,36px);margin-top:40px}
+.pack{padding:26px clamp(18px,3vw,30px);background:var(--c)}
+.pack h3{font-size:26px;margin-bottom:18px;display:flex;align-items:center;gap:12px}.pack h3 i{width:48px;height:48px;display:grid;place-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;font-size:20px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it{display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);rotate:var(--rr);transition:transform .3s cubic-bezier(.34,1.8,.6,1),rotate .3s,box-shadow .2s;cursor:default}
+.it:hover{rotate:0deg;transform:translateY(-6px) scale(1.04);box-shadow:7px 9px 0 var(--ink)}
+.it i{width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--ic);font-size:18px}.it:hover i{animation:wig .5s}
+.it b{font:400 17px/1.2 var(--head)}.it small{font:500 14px var(--body);color:var(--mute)}
+@media(max-width:860px){.packs{grid-template-columns:1fr}}
+@media(max-width:420px){.items{grid-template-columns:1fr}}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="rv"><span class="note">~ túi đồ nghề của mình ~</span><br><h2 class="ttl" style="--hl:var(--pink)">Tools &amp; Kỹ năng nổi bật<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2></div>
+    <div class="packs">
+      <div class="pack box rv" style="--c:var(--y);--r:-2deg"><h3><i class="fa-solid fa-laptop"></i>Công cụ &amp; Nền tảng</h3><div class="items">
+        <div class="it" style="--rr:-2deg;--ic:var(--sky)"><i class="fa-solid fa-file-word"></i><b>Microsoft Office</b><small>Word, PowerPoint, Excel</small></div>
+        <div class="it" style="--rr:2deg;--ic:var(--pink)"><i class="fa-solid fa-palette"></i><b>Canva</b><small>Visual &amp; Editorial Design</small></div>
+        <div class="it" style="--rr:1deg;--ic:var(--lilac)"><i class="fa-solid fa-robot"></i><b>AI Prompt Engineering</b><small>ChatGPT / Gemini / Claude</small></div>
+        <div class="it" style="--rr:-1deg;--ic:var(--mint)"><i class="fa-brands fa-google-drive"></i><b>Google Workspace</b><small>Docs, Drive, Meet</small></div></div></div>
+      <div class="pack box rv" style="--c:var(--sky);--r:2deg;--i:1"><h3><i class="fa-solid fa-comments"></i>Kỹ năng Ngôn ngữ</h3><div class="items">
+        <div class="it" style="--rr:2deg;--ic:var(--y)"><i class="fa-solid fa-language"></i><b>Biên – Phiên dịch</b><small>Anh ↔ Việt</small></div>
+        <div class="it" style="--rr:-2deg;--ic:var(--orange)"><i class="fa-solid fa-pen-nib"></i><b>Academic Writing</b><small>&amp; APA Citation</small></div>
+        <div class="it" style="--rr:-1deg;--ic:var(--pink)"><i class="fa-solid fa-microphone"></i><b>Thuyết trình</b><small>&amp; Giao tiếp tiếng Anh</small></div>
+        <div class="it" style="--rr:1deg;--ic:var(--mint)"><i class="fa-solid fa-magnifying-glass"></i><b>Tra cứu nguồn</b><small>&amp; Đánh giá nguồn học thuật</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HỌC VẤN ============ -->
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center;margin-top:40px}
+.pola{position:relative;padding:14px 14px 56px;background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);rotate:-3deg;transition:rotate .5s cubic-bezier(.34,1.8,.6,1)}.pola:hover{rotate:2deg}
+.pola .pic{aspect-ratio:4/3;border:3px solid var(--ink)}
+.pola figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 22px var(--hand)}
+.bub{position:relative;padding:26px 28px;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--ink)}
+.bub::before{content:'';position:absolute;left:-26px;top:46px;width:30px;height:30px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);clip-path:polygon(0 100%,100% 0,100% 100%);}
+.bub h3{font-size:clamp(24px,2.8vw,32px);margin-bottom:4px}.bub .m{font:400 22px var(--hand);color:#3a5bd9;margin:0 0 14px}
+.bub p{margin:0 0 10px}.bub .maj{display:inline-block;font:400 22px var(--head);padding:4px 14px;background:var(--y);border:3px solid var(--ink);border-radius:12px;rotate:-2deg}
+@media(max-width:860px){.edu{grid-template-columns:1fr}.bub::before{left:40px;top:-26px;rotate:90deg}}
+</style>
+<section id="edu">
+  <div class="wrap">
+    <div class="rv"><span class="note">~ nơi mình đang theo học ~</span><br><h2 class="ttl" style="--hl:var(--mint)">Education · Học vấn<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2></div>
+    <div class="edu">
+      <figure class="pola rv" style="margin:0"><div class="pic" style="--a:#6ee7b7;--b:#7cc8ff"><span class="ph"><span>cổng trường ULIS</span></span><img data-src="ulis-sign.jpg" alt="Biển tên Trường Đại học Ngoại ngữ"></div><figcaption>ULIS mến yêu ♡</figcaption></figure>
+      <div class="bub rv" style="--r:2deg;--i:1">
+        <h3>University of Languages and International Studies</h3>
+        <p class="m">Creating Opportunities Together</p>
+        <p>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</p>
+        <p><span class="maj">Ngành Ngôn ngữ Anh</span></p>
+        <p>MSSV: 26040508 · Lớp học phần VNU1001 QHF6 · Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</p>
+        <p style="color:var(--mute)">Tập trung phát triển năng lực ngôn ngữ toàn diện, hiểu biết liên văn hóa và khả năng ứng dụng công nghệ, AI vào học tập, dịch thuật và nghiên cứu ngôn ngữ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KHUÔN VIÊN: SỔ ẢNH ============ -->
+<style>
+.scrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,32px);margin-top:46px}
+.snap{position:relative;margin:0;padding:12px 12px 14px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);rotate:var(--rr);transition:rotate .45s cubic-bezier(.34,1.8,.6,1),transform .45s cubic-bezier(.34,1.8,.6,1)}
+.snap:hover{rotate:0deg;transform:translateY(-10px) scale(1.05);z-index:2}
+.snap .pic{aspect-ratio:3/4;border:3px solid var(--ink)}
+.snap figcaption{margin-top:10px;font:400 18px/1.3 var(--hand);text-align:center}
+.snap .washi{top:-16px;left:50%;margin-left:-55px;rotate:var(--wr)}
+@media(max-width:900px){.scrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 10px 30px;margin-top:20px}.snap{flex:0 0 min(68%,250px);scroll-snap-align:center}}
+</style>
+<section id="campus">
+  <div class="wrap">
+    <div class="rv"><span class="note">~ sổ ảnh khuôn viên ~</span><br><h2 class="ttl" style="--hl:var(--sky)">Khuôn viên · Nơi mình học tập<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2></div>
+    <div class="scrap" id="scrap"></div>
+  </div>
+</section>
+
+<!-- ============ DỰ ÁN: Ô TRUYỆN TRANH ============ -->
+<style>
+.pintro{max-width:64ch;margin:18px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:46px}
+.chips a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;text-decoration:none;font:600 14.5px var(--body);background:#fff;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .25s cubic-bezier(.34,1.8,.6,1),background .2s}
+.chips a b{width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--c);font:400 15px var(--head)}
+.chips a:hover{transform:translateY(-3px) rotate(-3deg);background:var(--c)}
+.comics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,34px)}
+.panel{position:relative;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);transition:transform .35s cubic-bezier(.34,1.8,.6,1),box-shadow .25s}
+.panel:hover{transform:translate(-4px,-6px) rotate(var(--hr));box-shadow:12px 13px 0 var(--ink)}
+.ph2{position:relative;height:120px;border-bottom:3px solid var(--ink);background:radial-gradient(circle,rgba(20,20,20,.22) 2.2px,transparent 2.7px) 0 0/12px 12px,var(--c);overflow:hidden}
+.ph2 .bs{position:absolute;left:14px;top:12px;width:96px;transition:transform .5s cubic-bezier(.34,1.8,.6,1)}.ph2 .bs svg{fill:#fff;width:100%}
+.ph2 .bs b{position:absolute;inset:0;display:grid;place-items:center;font:400 34px var(--head)}
+.panel:hover .bs{transform:rotate(25deg) scale(1.12)}
+.ph2 .wow{position:absolute;right:14px;bottom:12px;font:400 18px var(--hand);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:2px 12px;rotate:4deg}
+.done{position:absolute;right:-12px;top:-14px;z-index:2;width:66px;height:66px;display:grid;place-items:center;text-align:center;font:400 12px/1.1 var(--head);background:var(--mint);border:3px solid var(--ink);border-radius:50%;box-shadow:3px 3px 0 var(--ink);rotate:12deg;transition:rotate .5s cubic-bezier(.34,1.8,.6,1)}
+.panel:hover .done{rotate:-14deg}
+.pb{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.pb .ch{font:600 13px var(--body);color:var(--mute);margin:0 0 6px}
+.pb h3{font-size:clamp(21px,2vw,24px);margin-bottom:10px}
+.pb .goal{margin:0 0 14px;font-size:15.5px}.pb .goal q{display:block;margin-top:6px;font:400 17px var(--hand);color:#3a5bd9}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tags span{font:700 12px var(--body);padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--t)}
+.meta{display:flex;flex-wrap:wrap;gap:12px;font:600 13.5px var(--body);color:var(--mute);margin:auto 0 16px;padding-top:4px}.meta i{margin-right:5px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{min-height:44px;padding:6px 16px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:1100px){.comics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.comics{grid-template-columns:1fr}}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="rv"><span class="note">~ sáu tập truyện của một học kỳ ~</span><br><h2 class="ttl" style="--hl:var(--orange)">Bài tập &amp; Dự án tiêu biểu<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2>
+      <p class="pintro">Tổng hợp một số bài tập của học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo trên LMS ĐHQG Hà Nội.</p></div>
+    <nav class="chips rv" id="chips" aria-label="Danh sách bài tập"></nav>
+    <div class="comics" id="comics"></div>
+  </div>
+</section>
+
+<!-- ============ LỜI KẾT ============ -->
+<style>
+#reflect{background:var(--lilac);border-block:3px solid var(--ink)}
+.fly{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.quote{margin:26px 0 0;font:400 clamp(26px,3.4vw,38px)/1.35 var(--head)}
+.quote mark{background:linear-gradient(var(--y),var(--y)) 0 88%/0 40% no-repeat;color:inherit;transition:background-size 1.2s .4s cubic-bezier(.6,0,.2,1)}
+.in .quote mark{background-size:100% 40%}
+.fly .die{rotate:-3deg}.fly .pic{aspect-ratio:16/11}
+.bubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);margin-top:60px}
+.sb{position:relative;padding:24px 22px;background:var(--c);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);transition:transform .35s cubic-bezier(.34,1.8,.6,1)}
+.sb::after{content:'';position:absolute;left:34px;bottom:-24px;width:28px;height:26px;background:var(--c);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%);}
+.sb:hover{transform:translateY(-8px) rotate(-2deg)}
+.sb .r{display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:10px;font:400 20px var(--head);background:#fff;border:3px solid var(--ink);border-radius:50%}
+.sb h3{font-size:22px;margin-bottom:8px}.sb p{margin:0 0 8px;font-size:15.5px}
+.lk{margin-top:60px;padding:22px 26px}
+.lk h3{font:400 24px var(--hand);margin-bottom:8px}
+.lk ol{margin:0;padding-left:24px;columns:2;column-gap:32px}.lk li{margin-bottom:6px;break-inside:avoid;font-weight:600}.lk a{text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}.lk a:hover{background:var(--y)}
+@media(max-width:860px){.fly,.bubs{grid-template-columns:1fr}.lk ol{columns:1}}
+</style>
+<section id="reflect">
+  <div class="wrap">
+    <div class="fly">
+      <div class="rv"><span class="note" style="color:var(--ink)">~ Reflect &amp; Grow ~</span><br><h2 class="ttl" style="--hl:#fff">Fly Beyond Languages<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#d-star"/></svg></h2>
+        <p class="quote">“Ngôn ngữ là đôi cánh đưa mình đến với thế giới, và <mark>công nghệ giúp đôi cánh ấy bay xa hơn.</mark>”</p></div>
+      <div class="rv" style="--r:4deg;--i:1"><div class="die"><div class="pic" style="--a:#ffa94d;--b:#ffd93d"><span class="ph"><span>fly beyond</span></span><img data-src="fly-beyond.jpg" alt="Fly Beyond Languages"></div></div></div>
+    </div>
+    <div class="bubs">
+      <article class="sb rv" style="--c:var(--y)"><span class="r">1</span><h3>Trải nghiệm &amp; cảm nhận về chuỗi dự án</h3><p>Học phần giúp tôi nhận ra công nghệ số và AI không thay thế việc học ngôn ngữ, mà là công cụ mạnh mẽ để luyện tập, tra cứu và sáng tạo. Tôi biết cách khai thác chúng có chọn lọc để học tiếng Anh chủ động và hiệu quả hơn.</p></article>
+      <article class="sb rv" style="--c:var(--mint);--i:1;--r:3deg"><span class="r">2</span><h3>Kiến thức &amp; kỹ năng cốt lõi</h3><p>Tìm kiếm, đánh giá và kiểm chứng thông tin học thuật bằng tiếng Anh.</p><p>Thiết kế prompt, sử dụng AI có trách nhiệm và sáng tạo học liệu số song ngữ.</p><p>Cộng tác trực tuyến, trình bày sản phẩm và phản tư quá trình thực hiện.</p></article>
+      <article class="sb rv" style="--c:var(--pink);--i:2"><span class="r">3</span><h3>Thử thách &amp; định hướng</h3><p>Thử thách lớn nhất là biết khi nào nên tin và khi nào cần kiểm chứng lại kết quả từ AI, nhất là với sắc thái ngôn ngữ và văn hóa. Tôi sẽ tiếp tục rèn luyện kỹ năng dịch thuật, viết học thuật và làm chủ công nghệ để trở thành người làm ngôn ngữ chuyên nghiệp, linh hoạt.</p></article>
+    </div>
+    <div class="lk box rv" style="--r:1deg"><h3>✎ Tổng hợp đường dẫn bài tập</h3><ol id="links"></ol></div>
+  </div>
+</section>
+
+<!-- ============ LIÊN HỆ ============ -->
+<style>
+#contact{text-align:center;padding-bottom:160px;overflow:hidden}
+.say{font-size:clamp(60px,11vw,140px);line-height:1;color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+.thanks{max-width:62ch;margin:24px auto 30px}
+.mailrow{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:50px}
+.plane{position:absolute;left:0;top:0;width:60px;offset-path:path('M -60 300 C 200 80, 420 420, 700 160 S 1100 60, 1500 240');offset-rotate:auto;animation:fly 9s linear infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.idc{display:inline-block;text-align:left;padding:26px 30px;background:var(--y);rotate:-2deg;transition:rotate .45s cubic-bezier(.34,1.8,.6,1)}.idc:hover{rotate:2deg}
+.idc h3{font-size:30px;margin-bottom:8px}.idc p{margin:6px 0;font-weight:600}.idc i{width:24px}
+footer{text-align:center;padding:0 16px 110px;font:400 19px var(--hand);color:var(--mute)}
+</style>
+<section id="contact">
+  <svg class="plane" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 20 L58 4 L40 36 L28 24 Z" fill="#fff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M28 24 L58 4 L24 30 Z" fill="#7cc8ff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div class="wrap">
+    <div class="rv"><span class="note">~ Thank you for watching! · Conclusion &amp; Contact ~</span><br><h2 class="say">Say hi!</h2>
+      <p class="thanks">Công nghệ và AI có thể mở rộng khả năng học tập, nhưng tư duy ngôn ngữ và hiểu biết văn hóa của con người mới tạo nên giá trị thật sự. Rất vui được kết nối và trao đổi cùng bạn!</p>
+      <div class="mailrow"><a class="btn b3" href="mailto:weidong10219@gmail.com"><i class="fa-solid fa-paper-plane"></i>Gửi tin nhắn ngay</a><button class="btn b4" id="copy" type="button"><i class="fa-regular fa-copy"></i><span>weidong10219@gmail.com</span></button></div></div>
+    <div class="idc box rv" style="--r:-6deg"><h3>Hoàng Duy Đông</h3>
+      <p><i class="fa-solid fa-id-badge"></i>MSSV: 26040508 · Sinh viên Ngành Ngôn ngữ Anh</p>
+      <p><i class="fa-solid fa-book"></i>Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+      <p><i class="fa-solid fa-building-columns"></i>Trường Đại học Ngoại ngữ – ĐHQG Hà Nội</p>
+      <p><i class="fa-solid fa-envelope"></i>weidong10219@gmail.com</p></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Hoàng Duy Đông · vẽ tay bằng bút màu và rất nhiều niềm vui ✏</footer>
+
+<!-- ============ THANH ĐIỀU HƯỚNG ============ -->
+<style>
+.nav{position:fixed;z-index:50;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 20px);display:flex;gap:6px;padding:7px;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;border:2px solid transparent;text-decoration:none;font:400 14px var(--head);transition:background .2s,transform .3s cubic-bezier(.34,1.8,.6,1)}
+.nav a:hover{transform:translateY(-4px) rotate(-3deg);background:#f3f3f3}.nav a.on{background:var(--y);border-color:var(--ink)}
+.nav i{font-size:14px}
+.totop{position:fixed;z-index:50;right:16px;bottom:90px;width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:var(--pink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;font-size:20px;color:var(--ink);opacity:0;transform:scale(0);transition:opacity .3s,transform .45s cubic-bezier(.34,1.8,.6,1);pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{animation:boing .5s}
+</style>
+<nav class="nav" id="nav" aria-label="Điều hướng"><a href="#cover" class="on"><i class="fa-solid fa-house"></i>Bìa</a><a href="#about"><i class="fa-solid fa-user"></i>Giới thiệu</a><a href="#skills"><i class="fa-solid fa-toolbox"></i>Kỹ năng</a><a href="#edu"><i class="fa-solid fa-school"></i>Học vấn</a><a href="#campus"><i class="fa-solid fa-camera"></i>Khuôn viên</a><a href="#projects"><i class="fa-solid fa-book-open"></i>Dự án</a><a href="#reflect"><i class="fa-solid fa-feather"></i>Lời kết</a><a href="#contact"><i class="fa-solid fa-envelope"></i>Liên hệ</a></nav>
+<button class="totop" id="totop" type="button" aria-label="Lên đầu trang"><i class="fa-solid fa-rocket"></i></button>
+
+<!-- ============ TRANG TRUYỆN CHI TIẾT ============ -->
+<style>
+.dlg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(20,20,20,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.dlg.open{opacity:1;pointer-events:auto}
+.sheet{width:min(880px,100%);max-height:88vh;overflow:auto;background:#fff;border:4px solid var(--ink);border-radius:10px;box-shadow:10px 10px 0 var(--ink);transform:scale(.3) rotate(-12deg);transition:transform .55s cubic-bezier(.34,1.7,.6,1)}
+.dlg.open .sheet{transform:none}
+.sh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:4px solid var(--ink);background:radial-gradient(circle,rgba(20,20,20,.22) 2.2px,transparent 2.7px) 0 0/12px 12px,var(--c)}
+.sh h3{font-size:clamp(22px,3vw,30px)}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);color:var(--ink);transition:transform .3s}.x:hover{transform:rotate(90deg) scale(1.1)}
+.sc{padding:clamp(20px,3.6vw,36px)}
+.sc .ch{font:600 14px var(--body);color:var(--mute);margin:0 0 4px}
+.sc h4{display:inline-block;font:400 19px var(--head);margin:22px 0 10px;padding:2px 14px;background:var(--y);border:3px solid var(--ink);border-radius:10px;rotate:-1.5deg}
+.sc p{margin:0 0 12px}
+.shot{max-width:440px;margin:12px 0 6px;padding:10px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);rotate:-1.5deg}.shot .pic{aspect-ratio:3/4;border:2px solid var(--ink)}.shot img{object-fit:contain;background:#fff}
+.capx{font:400 18px var(--hand);color:var(--mute)}
+.rec{list-style:none;padding:0;margin:0;display:grid;gap:8px}.rec li{position:relative;padding:10px 12px 10px 44px;border:2px dashed var(--ink);border-radius:12px;font-weight:600}.rec li::before{content:'✓';position:absolute;left:10px;top:8px;width:24px;height:24px;display:grid;place-items:center;background:var(--mint);border:2px solid var(--ink);border-radius:50%;font-size:13px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BASE='https://hoangduydong-portfolio.vercel.app/';
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const CDN='https://cdnlms.vnu.edu.vn/dhqg.file.api/uploads/lms/document/26040508/';
+const COL=['#ffd93d','#ff8fc7','#6ee7b7','#7cc8ff','#ffa94d','#c4a7ff'];
+setTimeout(()=>{const l=$('.loader');if(l)l.remove();},2400);
+
+// Ảnh: thử đường dẫn tương đối (cùng repo), rồi bản trên Vercel; nếu không được thì giữ khung màu thay thế
+function loadPics(root){
+  root.querySelectorAll('img[data-src]').forEach(im=>{
+    const n=im.dataset.src; let tried=0; im.removeAttribute('data-src');
+    im.onload=()=>im.closest('.pic').classList.add('ok');
+    im.onerror=()=>{ if(!tried++) im.src=BASE+n; };
+    im.src=n;
+  });
+}
+
+// Tên: từng chữ rơi xuống rồi nảy
+{ let k=0; const n=$('#name'); $$('#name > span').forEach(w=>{w.innerHTML=`<span class="wd">${[...w.textContent.normalize('NFC')].map(c=>`<span class="l" style="--i:${k++}">${c}</span>`).join('')}</span>`;}); setTimeout(()=>n.classList.add('ready'),1500+k*60+900); }
+
+// Sticker quanh ảnh: kéo thả được, lệch theo chuột
+{
+  const S=[
+   ['<svg viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 37 L69 57 L78 90 L50 71 L22 90 L31 57 L6 37 L38 36 Z" fill="#ffd93d" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="48" r="4"/><circle cx="60" cy="48" r="4"/><path d="M42 60 Q50 67 58 60" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>','-12%','-8%','84px','-14deg',.9],
+   ['<svg viewBox="0 0 120 80"><path d="M10 10 H110 V56 H44 L24 74 L28 56 H10 Z" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><text x="60" y="42" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="24" fill="#141414">Hello!</text></svg>','78%','-12%','118px','8deg',.6],
+   ['<svg viewBox="0 0 100 100"><path d="M50 86 C20 64 6 46 12 30 C18 14 40 12 50 28 C60 12 82 14 88 30 C94 46 80 64 50 86Z" fill="#ff8fc7" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M28 32 Q30 24 38 24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>','92%','30%','70px','12deg',1.2],
+   ['<svg viewBox="0 0 100 100"><path d="M50 26 C36 16 18 16 8 22 V82 C18 76 36 76 50 86 C64 76 82 76 92 82 V22 C82 16 64 16 50 26 Z" fill="#7cc8ff" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M50 26 V86 M20 36 H40 M20 48 H40 M60 36 H80 M60 48 H80" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>','-16%','42%','80px','-8deg',.7],
+   ['<svg viewBox="0 0 100 100"><path d="M16 60 V48 C16 26 32 12 50 12 C68 12 84 26 84 48 V60" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/><rect x="8" y="54" width="22" height="34" rx="9" fill="#c4a7ff" stroke="#141414" stroke-width="5"/><rect x="70" y="54" width="22" height="34" rx="9" fill="#c4a7ff" stroke="#141414" stroke-width="5"/></svg>','86%','74%','76px','10deg',1],
+   ['<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="#141414" stroke-width="5"/><path d="M50 10 C38 30 38 70 50 90 M14 36 C36 44 66 40 86 28 M16 66 C40 58 66 62 86 74" fill="none" stroke="#ffd93d" stroke-width="5"/><path d="M50 10 C38 30 38 70 50 90 M14 36 C36 44 66 40 86 28 M16 66 C40 58 66 62 86 74" fill="none" stroke="#141414" stroke-width="2"/></svg>','-10%','86%','68px','-12deg',1.3],
+   ['<svg viewBox="0 0 120 80"><path d="M30 16 H90 C108 16 116 30 114 46 C112 64 98 70 88 62 L78 54 H42 L32 62 C22 70 8 64 6 46 C4 30 12 16 30 16 Z" fill="#6ee7b7" stroke="#141414" stroke-width="5" stroke-linejoin="round"/><path d="M28 30 V46 M20 38 H36" stroke="#141414" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="32" r="5" fill="#ff8fc7" stroke="#141414" stroke-width="3"/><circle cx="96" cy="42" r="5" fill="#ffd93d" stroke="#141414" stroke-width="3"/></svg>','40%','-16%','92px','-6deg',.8],
+   ['<svg viewBox="0 0 100 100"><rect x="10" y="14" width="80" height="72" rx="12" fill="#ffa94d" stroke="#141414" stroke-width="5"/><text x="32" y="58" text-anchor="middle" font-family="Paytone One,sans-serif" font-size="30" fill="#141414">A</text><text x="68" y="62" text-anchor="middle" font-size="30" fill="#141414">文</text><path d="M44 72 Q50 80 58 74" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round"/></svg>','44%','96%','74px','8deg',1.1]
+  ];
+  const box=$('#stks');
+  box.innerHTML=S.map(([svg,x,y,s,r,d],k)=>`<div class="stk" style="--x:${x};--y:${y};--s:${s};--rot:${r};--k:${k}" data-d="${d}"><div class="p">${svg}</div></div>`).join('');
+  const st=$$('.stk');
+  st.forEach(el=>{let sx=0,sy=0,ox=0,oy=0,drag=false;
+    el.addEventListener('pointerdown',e=>{drag=true;el.setPointerCapture(e.pointerId);sx=e.clientX-ox;sy=e.clientY-oy;el.classList.add('grab');e.stopPropagation();});
+    el.addEventListener('pointermove',e=>{if(!drag)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=`${ox}px ${oy}px`;});
+    const up=()=>{drag=false;el.classList.remove('grab');};
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  });
+  if(fine) addEventListener('pointermove',e=>{const cx=e.clientX/innerWidth-.5, cy=e.clientY/innerHeight-.5; st.forEach(el=>{const d=+el.dataset.d*22; el.firstChild.style.transform=`translate(${cx*d}px,${cy*d}px)`;});},{passive:true});
+}
+
+// Dải chào hỏi
+{
+  const G=['Hello','Xin chào','Bonjour','Hola','你好','こんにちは','안녕하세요','Ciao','Hallo','Olá','Привет','Merhaba','Hej','Salut'];
+  const mk=a=>a.map((w,i)=>`<span style="--c:${COL[i%COL.length]}">${w}</span>`).join('');
+  $('#mq1').innerHTML=mk(G)+mk(G); const R=[...G].reverse(); $('#mq2').innerHTML=mk(R)+mk(R);
+}
+
+// Dữ liệu 6 bài tập
+const P=[
+ {n:'I',ch:'Chương 1: Máy tính và các thiết bị ngoại vi',m:'Mục 1.4',t:'Thao tác cơ bản với tệp tin và thư mục',
+  goal:'Thành thạo các thao tác tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin, thư mục trên Windows để quản lý học liệu cá nhân gọn gàng, khoa học.',
+  proc:['Thực hiện trọn vẹn chuỗi 12 bước trên File Explorer: mở bằng Windows + E, vào ổ đĩa dữ liệu trong This PC, tạo thư mục thực hành theo quy tắc ThucHanh_HoTenSinhVien, tạo tệp GhiChu.txt và đổi tên thành GhiChuQuanTrong.txt, tạo thư mục con TaiLieu.','Tiếp theo là sao chép (Copy & Paste), di chuyển tệp DiChuyen.txt (Cut & Paste), xóa vào Thùng rác, xóa vĩnh viễn bằng Shift + Delete và khôi phục tệp bằng Restore trong Recycle Bin. Mỗi bước đều có ảnh chụp màn hình minh chứng.'],
+  tags:['FileExplorer','Shortcuts','DigitalSkills'],ft:'DOCX',url:CDN+'20261018/tmpzdlbdo_26040508_hoang-duy-dong.docx',
+  rec:['12 thao tác chuẩn trên File Explorer','Thư mục ThucHanh, tệp GhiChuQuanTrong.txt, thư mục con TaiLieu','Copy – Cut – Paste, xóa và xóa vĩnh viễn','Khôi phục tệp từ Recycle Bin'],
+  meta:[['fa-file-word','Báo cáo .docx'],['fa-images','29 ảnh minh chứng'],['fa-calendar','18/10/2026']],x:'24%',y:'34%',a:'#dbe6ff',b:'#ffe9a8'},
+ {n:'II',ch:'Chương 2: Khai thác dữ liệu và thông tin',m:'Mục 2.4',t:'Tìm kiếm và đánh giá thông tin học thuật',
+  goal:'Rèn kỹ năng tìm kiếm và đánh giá thông tin học thuật cho một chủ đề gắn với ngành Ngôn ngữ Anh:',q:'Vai trò của tiếng Anh chuyên ngành Logistics trong chuỗi cung ứng quốc tế của các doanh nghiệp xuất nhập khẩu tại Việt Nam.',
+  proc:['Thu thập 10 tài liệu từ tạp chí khoa học, sách chuyên khảo và cơ sở dữ liệu học thuật, như sách English for Logistics and International Trade (Comfort & Brieger, Oxford University Press, 2022), bài báo trên tạp chí English for Specific Purposes (Jenkins, 2024) và nghiên cứu khảo sát 150 doanh nghiệp xuất nhập khẩu của Trần Thị Mai & Lê Hoàng Nam (2024).','Mỗi nguồn được đánh giá theo 5 tiêu chí: tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn (DOI) và tính cập nhật, rồi xếp hạng độ tin cậy (Cao, Khá – Cao, Khá) trong bảng tổng hợp.'],
+  tags:['ESP','Logistics','SourceEvaluation','Harvard'],ft:'DOCX',url:CDN+'20261025/tmp3jicq6_188_hoang-duy-dong_b2.docx',
+  rec:['Chủ đề: tiếng Anh chuyên ngành Logistics (ESP)','10 tài liệu tham khảo, chủ yếu là bài báo khoa học','Đánh giá theo 5 tiêu chí, xếp hạng độ tin cậy','Danh mục tài liệu tham khảo chuẩn Harvard'],
+  meta:[['fa-file-word','Báo cáo .docx'],['fa-book','10 nguồn'],['fa-calendar','25/10/2026']],x:'76%',y:'40%',a:'#e4ddff',b:'#c9d9ff'},
+ {n:'III',ch:'Chương 3: Tổng quan về trí tuệ nhân tạo',m:'Mục 3.4',t:'Viết Prompt hiệu quả cho các tác vụ học tập',
+  goal:'Tối ưu hóa prompt engineering trong học tập: chuyển từ “hỏi đáp” sang “thiết kế cách AI suy luận” để nhận được câu trả lời sát chuyên môn.',
+  proc:['Chọn 3 tác vụ: tóm tắt truyện ngắn “Lão Hạc” (Nam Cao) mà vẫn giữ giá trị nhân đạo, giải thích khái niệm lạm phát cho người mới bắt đầu, và tạo bộ câu hỏi ôn tập môn Nhập môn Công nghệ số. Mỗi tác vụ có 3 phiên bản prompt: cơ bản, cải tiến (giới hạn độ dài, định dạng, ví dụ) và nâng cao (vai chuyên gia, suy luận từng bước, ẩn dụ, thang Bloom).','Kết quả khác biệt rõ: bản tóm tắt nâng cao biết bình luận nhân cách nhân vật thay vì liệt kê sự việc; phần giải thích lạm phát dùng ẩn dụ “đấu giá” để làm rõ quan hệ cung cầu; bộ câu hỏi được phân hóa theo mức độ và có giải thích đáp án.'],
+  tags:['PromptEngineering','RolePrompting','ChainOfThought','Bloom'],ft:'PDF',url:CDN+'20261115/tmp3yp1m3_nmcns_26040508_hoang-duy-dong1.pdf',
+  rec:['Văn học: tóm tắt “Lão Hạc” – Nam Cao','Kinh tế: giải thích khái niệm lạm phát','Ôn tập: câu hỏi theo thang Bloom','9 prompt, 3 cấp độ và 4 nguyên tắc vàng'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-file-lines','13 trang'],['fa-robot','9 prompt']],x:'50%',y:'24%',a:'#d7f0e6',b:'#dbe6ff'},
+ {n:'IV',ch:'Chương 4: Giao tiếp và hợp tác trong môi trường số',m:'Mục 4.4',t:'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',
+  goal:'Thành thạo hệ sinh thái Google Workspace để cộng tác hiệu quả trong dự án nhóm giữa kỳ môn Công nghệ số và AI.',
+  proc:['Google Docs: dùng một Master Document với style Heading 1–3 thống nhất, góp ý bằng chế độ Suggesting thay vì sửa trực tiếp, chỉ resolve comment khi cả nhóm đã thống nhất, và đặt tên các mốc trong Version History để khôi phục khi cần.','Google Drive: đặt tên tệp theo quy tắc Ngày_DựÁn_TênFile_PhiênBản, chia 3 thư mục (Tài liệu nghiên cứu, Bản nháp, Kết quả cuối) và dùng Shared Drive với quyền Contributor để tránh xóa nhầm. Google Meet + Calendar: gửi agenda trước, dùng Polls và Q&A để lấy ý kiến nhanh, ghi hình và lưu biên bản họp.'],
+  tags:['GoogleWorkspace','Teamwork','VersionControl'],ft:'PDF',url:CDN+'20261115/tmpvwsij4_nmcns_26040508_hoang-duy-dong3.pdf',
+  rec:['Google Docs: Master Doc, Suggesting, Version History','Google Drive: quy tắc đặt tên, Shared Drive, phân quyền','Google Meet + Calendar: agenda, Polls, biên bản họp','7 thách thức cộng tác và giải pháp tương ứng'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-users','Dự án nhóm']],x:'30%',y:'56%',a:'#ffe3da',b:'#fff3c4'},
+ {n:'V',ch:'Chương 5: Sáng tạo nội dung số',m:'Mục 5.4',t:'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',
+  goal:'Xây dựng bộ infographic học thuật và cẩm nang số giúp tân sinh viên ULIS dùng AI tạo sinh để rèn tư duy phản biện và nhận diện lỗi ngụy biện (logical fallacies) trong viết luận tiếng Anh.',
+  proc:['Phối hợp 3 công cụ AI: ChatGPT-4o làm cố vấn kịch bản logic (prompt cấu trúc Role – Context – Task – Constraints – Output), Gemini 1.5 Pro tra cứu số liệu và nghiên cứu thực nghiệm, Grok 2 tạo hình ảnh 3D isometric (cán cân công lý trên trang sách) và gợi ý bảng màu xanh cobalt – vàng ánh kim.','Từ bản nháp 1 phụ thuộc nhiều vào AI, mình viết lại khoảng 55% nội dung, cắt 60% chữ, thay ví dụ bằng đề IELTS và VNU Academic Writing, tự dựng lưới thiết kế 3 tầng và thêm mã QR dẫn tới kho bài tập. Sản phẩm cuối là poster A4 dọc gồm 4 khối: mô hình lập luận Toulmin, 4 bẫy ngụy biện kèm ví dụ Before – After, chiến lược Claim – Evidence – Warrant và quy chuẩn liêm chính học thuật.'],
+  img:'proj5-poster.png',cap:'Poster infographic hoàn thiện (trích từ báo cáo)',
+  tags:['ChatGPT','Gemini','Grok','CriticalThinking','HumanInTheLoop'],ft:'PDF',url:CDN+'20261120/tmpac2vaj_26040508_hoang-duy-dong.pdf',
+  rec:['Poster A4: tư duy phản biện và ngụy biện trong viết luận tiếng Anh','3 công cụ AI: ChatGPT-4o, Gemini 1.5 Pro, Grok 2','Draft 1 → Draft 2: tự viết lại 55% nội dung','Phân tích vai trò AI và đạo đức sáng tạo'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-palette','Infographic'],['fa-calendar','20/11/2026']],x:'70%',y:'30%',a:'#fff3c4',b:'#c9d9ff'},
+ {n:'VI',ch:'Chương 6: An toàn và liêm chính học thuật trong môi trường số',m:'Mục 6.4',t:'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+  goal:'Sử dụng Claude có trách nhiệm trong phân tích ẩn dụ ý niệm (Conceptual Metaphor) tiếng Anh, đồng thời tuân thủ chính sách AI của ĐHQG Hà Nội.',
+  proc:['Đối chiếu chính sách AI tạo sinh của ĐHQGHN (khuyến khích dùng AI làm trợ lý, cấm sao chép nguyên văn, bắt buộc khai báo minh bạch, người học tự chịu trách nhiệm về dẫn chứng) với ĐH Bách khoa Hà Nội và ĐH Quốc gia Singapore (NUS).','Thực hành với Claude 3.5 Sonnet: phân tích hai câu “Inflation is eating away at household savings” và “Wall Street reacted nervously today”. Mình phát hiện Claude xếp nhầm “Wall Street” vào ẩn dụ cấu trúc (thực chất là hoán dụ THE PLACE FOR THE INSTITUTION) và bịa số trang khi trích dẫn Metaphors We Live By (Lakoff & Johnson, 1980). Mình đã đối chiếu bản gốc trên Zotero, ghi chú sửa lỗi trên Notion và trích dẫn việc dùng AI theo APA 7th.'],
+  img:'proj6-infographic.png',cap:'Flowchart 4 bước kiểm chứng AI có trách nhiệm (trích từ báo cáo)',
+  tags:['Claude','ConceptualMetaphor','AcademicIntegrity','APA7'],ft:'PDF',url:CDN+'20261212/tmpsggyrv_26040508_hoang-duy-dong.pdf',
+  rec:['Chính sách AI: ĐHQGHN, ĐH Bách khoa Hà Nội, NUS','Claude 3.5 Sonnet: phát hiện lỗi phân loại và trích dẫn bịa','Bộ 6 nguyên tắc liêm chính cá nhân','Infographic 4 bước kiểm chứng AI'],
+  meta:[['fa-file-pdf','Báo cáo .pdf'],['fa-shield-halved','Infographic'],['fa-calendar','12/12/2026']],x:'40%',y:'36%',a:'#dbe6ff',b:'#ffe3da'}
+];
+const ico=f=>f==='PDF'?'fa-file-pdf':'fa-file-word';
+const WOW=['Tập 1!','Tập 2!','Tập 3!','Tập 4!','Tập 5!','Tập 6!'];
+$('#chips').innerHTML=P.map((p,i)=>`<a href="#p${i+1}" style="--c:${COL[i]}"><b>${i+1}</b>${p.t}</a>`).join('');
+$('#links').innerHTML=P.map((p,i)=>`<li><a href="#p${i+1}">${p.t}</a></li>`).join('');
+$('#comics').innerHTML=P.map((p,i)=>`
+ <article class="panel rv" id="p${i+1}" style="--c:${COL[i]};--r:${i%2?3:-3}deg;--hr:${i%2?1.2:-1.2}deg;--i:${i%3}">
+  <span class="done">ĐÃ<br>NỘP</span>
+  <div class="ph2"><span class="bs"><svg viewBox="0 0 100 100"><use href="#d-burst"/></svg><b>${i+1}</b></span><span class="wow">${WOW[i]}</span></div>
+  <div class="pb">
+   <p class="ch">${p.ch} · ${p.m}</p>
+   <h3>${p.t}</h3>
+   <p class="goal">${p.goal}${p.q?`<q>${p.q}</q>`:''}</p>
+   <div class="tags">${p.tags.map((t,k)=>`<span style="--t:${COL[(i+k+1)%COL.length]}">#${t}</span>`).join('')}</div>
+   <div class="meta">${p.meta.map(m=>`<span><i class="fa-solid ${m[0]}"></i>${m[1]}</span>`).join('')}</div>
+   <div class="acts"><button class="btn" type="button" data-open="${i}"><i class="fa-regular fa-eye"></i>Xem chi tiết</button><a class="btn b4" href="${p.url}" target="_blank" rel="noopener"><i class="fa-solid ${ico(p.ft)}"></i>Mở file ${p.ft}</a></div>
+  </div>
+ </article>`).join('');
+
+// Sổ ảnh khuôn viên
+{
+  const C=[['campus-a2.jpg','Tòa A2 – Creating Opportunities Together','Tòa A2'],['campus-stairs.jpg','Góc cầu thang mùa thu','cầu thang'],['campus-pergola.jpg','Hành lang hoa giấy','hoa giấy'],['campus-pigeons.jpg','Những người bạn bồ câu','bồ câu']];
+  const R=[-4,3,-2,4];
+  $('#scrap').innerHTML=C.map(([f,cap,s],i)=>`<figure class="snap rv" style="--rr:${R[i]}deg;--wr:${-R[i]*2}deg;--i:${i}"><span class="washi" style="background:repeating-linear-gradient(45deg,${COL[i]} 0 10px,#fff 10px 20px)"></span><div class="pic" style="--a:${COL[i]};--b:${COL[(i+2)%6]}"><span class="ph"><span>${s}</span></span><img data-src="${f}" alt="${cap}"></div><figcaption>${cap}</figcaption></figure>`).join('');
+}
+loadPics(document);
+
+// Trang truyện chi tiết
+const dlg=$('#dlg'), sheet=$('#sheet'); let lastBtn=null;
+function openP(i){
+  const p=P[i];
+  sheet.innerHTML=`<div class="sh" style="--c:${COL[i]}"><h3 id="dt">Tập ${i+1}: ${p.t}</h3><button class="x" type="button" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button></div>
+   <div class="sc"><p class="ch">${p.ch} · ${p.m}</p>
+   <h4>Mục tiêu</h4><p>${p.goal}${p.q?` <i>“${p.q}”</i>`:''}</p>
+   <h4>Quy trình &amp; Kết quả</h4>${p.proc.map(x=>`<p>${x}</p>`).join('')}
+   ${p.img?`<div class="shot"><div class="pic"><span class="ph"><span>ảnh trích từ báo cáo</span></span><img data-src="${p.img}" alt="${p.cap}"></div></div><p class="capx">${p.cap}</p>`:''}
+   <h4>Hồ sơ bài làm · Đã nộp</h4><ul class="rec">${p.rec.map(r=>`<li>${r}</li>`).join('')}</ul>
+   <div class="meta" style="margin:18px 0">${p.meta.map(m=>`<span><i class="fa-solid ${m[0]}"></i>${m[1]}</span>`).join('')}</div>
+   <div class="tags">${p.tags.map((t,k)=>`<span style="--t:${COL[(i+k+1)%COL.length]}">#${t}</span>`).join('')}</div>
+   <a class="btn" href="${p.url}" target="_blank" rel="noopener"><i class="fa-solid ${ico(p.ft)}"></i>Mở file ${p.ft}</a></div>`;
+  loadPics(sheet);
+  dlg.classList.add('open'); document.body.style.overflow='hidden'; sheet.scrollTop=0;
+  sheet.querySelector('.x').focus();
+}
+function closeP(){dlg.classList.remove('open');document.body.style.overflow='';if(lastBtn)lastBtn.focus();}
+$('#comics').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){lastBtn=b;openP(+b.dataset.open);}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))closeP();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))closeP();});
+
+// Giấy nhớ (tabs)
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $$('.card').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);});
+
+// Sao chép email
+$('#copy').addEventListener('click',async()=>{const s=$('#copy span');
+  try{await navigator.clipboard.writeText('weidong10219@gmail.com');s.textContent='Đã chép rồi nha!';}catch(_){s.textContent='weidong10219@gmail.com';}
+  setTimeout(()=>s.textContent='weidong10219@gmail.com',2200);});
+
+// Hiện dần, đếm số, điều hướng, thanh bút chì
+const countUp=el=>{const n=+el.dataset.n;let s=null;const f=t=>{s??=t;const k=Math.min((t-s)/1300,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(countUp);revealObs.unobserve(t);setTimeout(()=>t.classList.remove('rv'),1500);}}),{threshold:.12});
+$$('.rv').forEach(el=>revealObs.observe(el));
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=$(`#nav a[href="#${e.target.id}"]`);if(a)a.scrollIntoView({block:'nearest',inline:'center'});}}),{rootMargin:'-45% 0px -50% 0px'});
+['cover','about','skills','edu','campus','projects','reflect','contact'].forEach(id=>navObs.observe(document.getElementById(id)));
+{
+  const bar=$('#pbar'), top=$('#totop'); let ticking=false;
+  const on=()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%'; top.classList.toggle('show',scrollY>innerHeight);};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(on);}},{passive:true});
+  top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+}
+
+// Vệt bút màu theo con trỏ
+if(fine){
+  const cv=$('#trail'), cx=cv.getContext('2d'); let W=0,H=0,pts=[],hue=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);};
+  size(); addEventListener('resize',size);
+  addEventListener('pointermove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now(),c:COL[(hue++>>2)%COL.length]});},{passive:true});
+  (function draw(){const now=performance.now(); pts=pts.filter(p=>now-p.t<550); cx.clearRect(0,0,W,H); cx.lineCap='round'; cx.lineJoin='round';
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/550; cx.strokeStyle=b.c; cx.globalAlpha=k*.85; cx.lineWidth=2+k*9; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();}
+    cx.globalAlpha=1; requestAnimationFrame(draw);})();
+}
+
+// Pháo giấy khi bấm
+addEventListener('pointerdown',e=>{
+  for(let k=0;k<14;k++){const c=document.createElement('span'),a=Math.random()*Math.PI*2,d=40+Math.random()*90;
+    c.className='cf'; c.style.left=e.clientX+'px'; c.style.top=e.clientY+'px';
+    c.style.setProperty('--c',COL[k%COL.length]); c.style.setProperty('--z',(8+Math.random()*10)+'px'); c.style.setProperty('--br',k%3===0?'50%':k%3===1?'3px':'50% 0');
+    c.style.setProperty('--dx',Math.cos(a)*d+'px'); c.style.setProperty('--dy',Math.sin(a)*d+'px'); c.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(c); setTimeout(()=>c.remove(),900);}
+});
+}
+</script>
+</body>
+</html>
