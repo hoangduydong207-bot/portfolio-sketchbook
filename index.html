@@ -188,7 +188,8 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 @keyframes cardin{from{transform:scale(.6) rotate(-8deg);opacity:0}}
 .card h3{font-size:26px;margin-bottom:12px}.card ul{margin:0;padding:0;list-style:none}.card li{position:relative;padding-left:30px;margin-bottom:10px}
 .card li::before{content:'';position:absolute;left:0;top:6px;width:16px;height:16px;border:3px solid var(--ink);border-radius:5px;background:var(--y);rotate:12deg}.card p{margin:0}
-.hob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:clamp(30px,4vw,48px) 0 0;list-style:none}
+.hobt{width:fit-content;font-size:26px;margin-top:clamp(32px,4vw,48px);background:linear-gradient(transparent 55%,var(--y) 55%)}
+.hob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:16px 0 0;list-style:none}
 .hob li{display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.34,1.8,.6,1),background .3s}
 .hob li:hover{transform:translateY(-4px) rotate(-2deg);background:var(--c)}
 .hob i{width:38px;height:38px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--c);font-size:16px}
@@ -220,7 +221,8 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
         <div class="card box" role="tabpanel" id="pane3" aria-labelledby="tab3" tabindex="0" data-p="3" hidden><h3>Mục tiêu học phần</h3><ul><li>Dùng thành thạo các kỹ năng số cơ bản trong học tập và nghiên cứu.</li><li>Biết tìm kiếm, đánh giá và trích dẫn nguồn tài liệu tiếng Anh đáng tin cậy.</li><li>Dùng AI tạo sinh sáng tạo, có trách nhiệm và đúng liêm chính học thuật.</li></ul></div>
       </div>
     </div>
-    <ul class="hob rv" aria-label="Sở thích">
+    <h3 class="hobt rv" id="hobt">Sở thích của mình</h3>
+    <ul class="hob rv" aria-labelledby="hobt">
       <li class="box" style="--c:#ffe9a8"><i aria-hidden="true" class="fa-solid fa-earth-europe" style="--c:var(--y)"></i>Ngôn ngữ &amp; Văn hóa Anh, Mỹ</li>
       <li class="box" style="--c:#d6eeff"><i aria-hidden="true" class="fa-solid fa-book-open" style="--c:var(--sky)"></i>Đọc sách &amp; Xem phim tiếng Anh</li>
       <li class="box" style="--c:#ffd6ea"><i aria-hidden="true" class="fa-solid fa-volleyball" style="--c:var(--pink)"></i>Âm nhạc, Bóng chuyền &amp; Chơi game</li>
