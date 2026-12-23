@@ -64,7 +64,7 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 
 <!-- ============ HIỆU ỨNG CHUNG ============ -->
 <style>
-#trail{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none;mix-blend-mode:multiply}
 .cf{position:fixed;z-index:91;pointer-events:none;width:var(--z);height:var(--z);background:var(--c);border:2px solid var(--ink);border-radius:var(--br);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);animation:cf .9s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes cf{60%{opacity:1}to{transform:translate(var(--dx),calc(var(--dy) + 60px)) rotate(var(--rot));opacity:0}}
 .pbar{position:fixed;z-index:95;top:0;left:0;height:8px;width:100%;transform:translateX(-100%);background:repeating-linear-gradient(90deg,var(--pink) 0 20px,var(--y) 20px 40px,var(--mint) 40px 60px,var(--sky) 60px 80px);border-bottom:3px solid var(--ink)}
@@ -166,17 +166,20 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 <!-- ============ HUY HIỆU CON SỐ ============ -->
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,26px)}
-.stat{padding:20px 14px;text-align:center;background:var(--c);--r:var(--rr)}
-.stat b{display:block;font-variant-numeric:tabular-nums;font-family:var(--head);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1}.stat span{font:600 15px var(--body)}
+.stat{display:flex;flex-direction:column;align-items:center;padding:26px 14px 20px;text-align:center;background:var(--c);--r:var(--rr)}
+.stat .big{display:flex;align-items:baseline;justify-content:center;font:400 clamp(68px,8.4vw,112px)/.95 var(--head);font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.stat .big b{font-weight:400}.stat .big small{font-size:.5em}
+.stat .lb{font:400 clamp(16px,1.6vw,20px)/1.25 var(--head);margin-top:12px}
+.stat .sub{font:600 14.5px/1.4 var(--body);margin-top:4px}
 .stat:hover{animation:boing .55s}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="stats" style="padding-top:50px;padding-bottom:10px">
   <div class="wrap stats">
-    <div class="stat box rv" style="--c:var(--y);--rr:-4deg"><b data-n="7">7</b><span>bài thực hành đã nộp</span></div>
-    <div class="stat box rv" style="--c:var(--sky);--rr:3deg;--i:1"><b data-n="29">29</b><span>ảnh minh chứng ở bài 1</span></div>
-    <div class="stat box rv" style="--c:var(--pink);--rr:-3deg;--i:2"><b data-n="10">10</b><span>nguồn học thuật ở bài 2</span></div>
-    <div class="stat box rv" style="--c:var(--mint);--rr:4deg;--i:3"><b data-n="9">9</b><span>prompt thử nghiệm ở bài 3</span></div>
+    <div class="stat box rv" style="--c:var(--y);--rr:-4deg;--i:0"><span class="big"><b data-n="7">7</b><small>/7</small></span><span class="lb">bài đã nộp</span><span class="sub">kỹ năng số, tra cứu và AI</span></div>
+    <div class="stat box rv" style="--c:var(--sky);--rr:3deg;--i:1"><span class="big"><b data-n="29">29</b></span><span class="lb">ảnh minh chứng</span><span class="sub">cho 12 thao tác ở bài 1</span></div>
+    <div class="stat box rv" style="--c:var(--pink);--rr:-3deg;--i:2"><span class="big"><b data-n="16">16</b></span><span class="lb">prompt đã viết</span><span class="sub">9 bản thử ở bài 3, 7 mẫu ở bài 7</span></div>
+    <div class="stat box rv" style="--c:var(--mint);--rr:4deg;--i:3"><span class="big"><b data-n="10">10</b></span><span class="lb">nguồn học thuật</span><span class="sub">chấm theo 5 tiêu chí ở bài 2</span></div>
   </div>
 </section>
 
