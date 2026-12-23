@@ -94,11 +94,6 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 .sticky{position:relative;background:#fff59d;padding:18px 20px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);rotate:-1deg;margin:0 0 22px;max-width:60ch}
 .sticky::before{content:'';position:absolute;top:-14px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,143,199,.75);border:2px solid var(--ink);rotate:3deg}
 .sticky p{margin:0}
-.hob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;margin:0 0 26px;list-style:none;max-width:600px}
-.hob li{display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.34,1.8,.6,1),background .3s}
-.hob li:hover{transform:translateY(-4px) rotate(-2deg);background:var(--c)}
-.hob i{width:38px;height:38px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--c);font-size:16px}
-.hob li:hover i{animation:wig .5s}
 @keyframes wig{25%{rotate:-14deg}75%{rotate:14deg}}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .me{position:relative;justify-self:center;width:min(100%,400px);margin:0}
@@ -118,7 +113,7 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 @keyframes pop{from{transform:scale(0) rotate(-90deg)}}
 .psst{font:400 18px var(--hand);color:var(--mute);margin:16px 0 0;display:flex;align-items:center;gap:8px}
 @media(max-width:1100px){.this{display:none}}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.me{width:min(72%,320px);margin-top:20px}.hob{grid-template-columns:1fr}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.me{width:min(72%,320px);margin-top:20px}}
 </style>
 <header id="cover">
   <div class="wrap">
@@ -132,12 +127,6 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
         <h1 class="name" id="name" translate="no"><span class="w1">Hoàng</span> <span class="w2">Duy</span> <span class="w3">Đông</span></h1>
         <div class="pills"><span class="pill" style="--c:var(--sky)">Sinh viên Ngành Ngôn ngữ Anh</span><span class="pill" style="--c:var(--lilac)">Trường Đại học Ngoại ngữ, ĐHQG Hà Nội</span></div>
         <div class="sticky"><p>Đây là nơi mình lưu 7 bài thực hành của học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo. Qua từng bài, mình tập dùng công cụ số để học và sử dụng tiếng Anh tốt hơn.</p></div>
-        <ul class="hob" aria-label="Sở thích">
-          <li class="box" style="--c:#ffe9a8"><i aria-hidden="true" class="fa-solid fa-earth-europe" style="--c:var(--y)"></i>Ngôn ngữ &amp; Văn hóa Anh, Mỹ</li>
-          <li class="box" style="--c:#d6eeff"><i aria-hidden="true" class="fa-solid fa-book-open" style="--c:var(--sky)"></i>Đọc sách &amp; Xem phim tiếng Anh</li>
-          <li class="box" style="--c:#ffd6ea"><i aria-hidden="true" class="fa-solid fa-volleyball" style="--c:var(--pink)"></i>Âm nhạc, Bóng chuyền &amp; Chơi game</li>
-          <li class="box" style="--c:#d2f8e8"><i aria-hidden="true" class="fa-solid fa-language" style="--c:var(--mint)"></i>Dịch thuật &amp; Giao tiếp tiếng Anh</li>
-        </ul>
         <div class="ctas"><a class="btn" href="#projects"><i aria-hidden="true" class="fa-solid fa-rocket"></i>Xem 7 bài tập</a><a class="btn b2" href="#contact"><i aria-hidden="true" class="fa-regular fa-envelope"></i>Liên hệ với mình</a></div>
       </div>
       <figure class="me">
@@ -199,7 +188,14 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
 @keyframes cardin{from{transform:scale(.6) rotate(-8deg);opacity:0}}
 .card h3{font-size:26px;margin-bottom:12px}.card ul{margin:0;padding:0;list-style:none}.card li{position:relative;padding-left:30px;margin-bottom:10px}
 .card li::before{content:'';position:absolute;left:0;top:6px;width:16px;height:16px;border:3px solid var(--ink);border-radius:5px;background:var(--y);rotate:12deg}.card p{margin:0}
+.hob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:clamp(30px,4vw,48px) 0 0;list-style:none}
+.hob li{display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;font-size:15px;transition:transform .3s cubic-bezier(.34,1.8,.6,1),background .3s}
+.hob li:hover{transform:translateY(-4px) rotate(-2deg);background:var(--c)}
+.hob i{width:38px;height:38px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;background:var(--c);font-size:16px}
+.hob li:hover i{animation:wig .5s}
+@media(max-width:1100px){.hob{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
+@media(max-width:560px){.hob{grid-template-columns:1fr;gap:12px}}
 </style>
 <section id="about">
   <div class="wrap">
@@ -224,6 +220,12 @@ section{position:relative;padding:clamp(70px,9vw,110px) 0}
         <div class="card box" role="tabpanel" id="pane3" aria-labelledby="tab3" tabindex="0" data-p="3" hidden><h3>Mục tiêu học phần</h3><ul><li>Dùng thành thạo các kỹ năng số cơ bản trong học tập và nghiên cứu.</li><li>Biết tìm kiếm, đánh giá và trích dẫn nguồn tài liệu tiếng Anh đáng tin cậy.</li><li>Dùng AI tạo sinh sáng tạo, có trách nhiệm và đúng liêm chính học thuật.</li></ul></div>
       </div>
     </div>
+    <ul class="hob rv" aria-label="Sở thích">
+      <li class="box" style="--c:#ffe9a8"><i aria-hidden="true" class="fa-solid fa-earth-europe" style="--c:var(--y)"></i>Ngôn ngữ &amp; Văn hóa Anh, Mỹ</li>
+      <li class="box" style="--c:#d6eeff"><i aria-hidden="true" class="fa-solid fa-book-open" style="--c:var(--sky)"></i>Đọc sách &amp; Xem phim tiếng Anh</li>
+      <li class="box" style="--c:#ffd6ea"><i aria-hidden="true" class="fa-solid fa-volleyball" style="--c:var(--pink)"></i>Âm nhạc, Bóng chuyền &amp; Chơi game</li>
+      <li class="box" style="--c:#d2f8e8"><i aria-hidden="true" class="fa-solid fa-language" style="--c:var(--mint)"></i>Dịch thuật &amp; Giao tiếp tiếng Anh</li>
+    </ul>
   </div>
 </section>
 
